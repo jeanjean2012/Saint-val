@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff4e8a, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  color: white;
+}
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 40px;
+  padding: 0 20px;
+}
+
+.buttons {
+  position: relative;
+  width: 300px;
+  height: 200px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  position: absolute;
+  transition: 0.2s;
+}
+
+#yes {
+  background: #ff2e63;
+  color: white;
+  left: 40px;
+  top: 80px;
+}
+
+#no {
+  background: white;
+  color: #ff2e63;
+  left: 160px;
+  top: 80px;
+}
+
+/* Vidéo cachée au début */
+#videoContainer {
+  display: none;
+  margin-top: 20px;
+}
+
+video, img {
+  width: 250px;
+  border-radius: 20px;
+}
+
+/* Coeurs */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="title">Tu veux être ma Valentine ? 💖</h1>
+
+<div class="buttons">
+  <button id="yes">OUI 💘</button>
+  <button id="no">NON 😏</button>
+</div>
+
+<div id="videoContainer">
+  <!-- Mets ton GIF ou vidéo ici -->
+  <img src="https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif" alt="cute">
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const container = document.querySelector(".buttons");
+const title = document.getElementById("title");
+const videoContainer = document.getElementById("videoContainer");
+
+function moveButton() {
+  const maxX = container.clientWidth - noBtn.clientWidth;
+  const maxY = container.clientHeight - noBtn.clientHeight;
+
+  const randomX = Math.random() * maxX;
+  const randomY = Math.random() * maxY;
+
+  noBtn.style.left = randomX + "px";
+  noBtn.style.top = randomY + "px";
+}
+
+// iPhone tactile
+noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("mouseover", moveButton);
+
+// Quand on clique sur OUI
+yesBtn.addEventListener("click", () => {
+  title.innerHTML = "JE SAVAIS QUE T’ALLAIS DIRE OUI 😍💘";
+  document.querySelector(".buttons").style.display = "none";
+  videoContainer.style.display = "block";
+});
+
+// Coeurs animés
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
